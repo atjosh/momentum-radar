@@ -8,7 +8,7 @@
   :root { color-scheme: light; }
   * { box-sizing: border-box; }
   body { margin:0; background:#f6f7f9; color:#1a1d21; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; font-size:14px; line-height:1.45; }
-  .wrap { max-width:1220px; margin:0 auto; padding:20px 22px 60px; }
+  .wrap { max-width:1560px; margin:0 auto; padding:20px 22px 60px; }
   header.top { display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:4px; }
   h1 { font-size:22px; margin:0; letter-spacing:-.2px; }
   .sub { color:#6b7280; font-size:12.5px; margin:2px 0 16px; }
@@ -23,6 +23,9 @@
   .green { background:#e7f6ec; color:#1a7f43; } .amber { background:#fdf3e2; color:#b26a00; } .red { background:#fdeaea; color:#c0362c; }
   .grid2 { display:grid; grid-template-columns:1.7fr 1fr; gap:18px; align-items:start; margin-top:6px; }
   @media (max-width:900px){ .grid2 { grid-template-columns:1fr; } }
+  .grid2 > section { min-width:0; }
+  #tbl { overflow-x:auto; }
+  @media (max-width:1499px){ .grid2 { grid-template-columns:1fr; } }
   h2 { font-size:14px; text-transform:uppercase; letter-spacing:.7px; color:#6b7280; margin:0 0 12px; }
   .ctrl { display:flex; gap:12px; align-items:center; margin-bottom:10px; flex-wrap:wrap; }
   .ctrl.gates { padding-bottom:10px; border-bottom:1px dashed #e6e8eb; }
@@ -51,6 +54,14 @@
   .badge { font-size:9.5px; font-weight:700; padding:1px 5px; border-radius:5px; margin-left:5px; vertical-align:middle; }
   .b-hold { background:#eaf1fb; color:#2563b6; } .b-spurt { background:#fbeee0; color:#b2560a; } .b-thin { background:#f3e6e6; color:#a3352c; }
   .b-er { background:#eef1fb; color:#3b5bdb; } .b-erhot { background:#fdeaea; color:#c0362c; }
+  .entry { display:inline-block; padding:1px 7px; border-radius:6px; font-size:11px; font-weight:700; }
+  .e-buy { background:#e7f6ec; color:#1a7f43; } .e-ok { background:#fdf3e2; color:#b26a00; } .e-wait { background:#fdeaea; color:#c0362c; }
+  .regime-bar { display:flex; align-items:center; gap:14px; flex-wrap:wrap; border-radius:12px; padding:12px 16px; margin:14px 0 4px; border:1px solid; }
+  .regime-bar.green { background:#eef9f1; border-color:#bfe5cb; color:#145f33; }
+  .regime-bar.amber { background:#fdf6e9; border-color:#f0d9a8; color:#7a4b00; }
+  .regime-bar.red { background:#fdeeee; border-color:#f2c4c0; color:#8e2a22; }
+  .regime-bar .big { font-size:16px; font-weight:700; }
+  .regime-bar .small { font-size:12.5px; }
   .bar-row { display:flex; align-items:center; gap:10px; margin-bottom:9px; }
   .bar-lbl { width:135px; font-size:12.5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   .bar-track { flex:1; background:#eef0f2; border-radius:6px; height:16px; overflow:hidden; }
@@ -85,7 +96,7 @@
   </div>
 
   <div class="note">
-    <b>Composite score (short-term tilt):</b> 25% 30-day + 20% 7-day + 20% Relative Strength + 15% volume/spurt + 10% proximity to 52-wk high + 10% trend. Tiers: <span class="tier t-ap">A+</span> 85–100 · <span class="tier t-a">A</span> 70–84 · <span class="tier t-b">B</span> 55–69. <span class="badge b-hold">HOLD</span> durable Stage-2 · <span class="badge b-spurt">SPURT</span> price/vol spurt · <span class="badge b-er">ER 9d</span> earnings soon · <span class="badge b-erhot">ER 3d</span> earnings ≤5d (gap risk). <b>Screen (v5):</b> Stage-2 stack (price&gt;21&gt;50&gt;200-DMA), RS ≥ threshold, 7d &amp; 30d positive, within X% of 52-wk high, price ≥ ₹50, mcap ≥ ₹1,000 cr, turnover ≥ floor, GSM excluded. Ext% = distance above 21-DMA. Turnover = avg 20-day ₹ turnover in crore/day (price × avg volume).
+    <b>Composite score = strength (v6):</b> 25% 30-day + 20% 7-day + 30% Relative Strength + 15% volume/spurt + 10% proximity to 52-wk high. (If the Stage-2 gate is switched off: RS 20% + 10% trend.) <b>Entry = timing:</b> <span class="entry e-buy">Buy zone</span> Ext ≤6% · <span class="entry e-ok">OK</span> 6–10% · <span class="entry e-wait">Wait</span> &gt;10% above 21-DMA (wait for a pullback). <b>Regime-aware view:</b> Market Health score (same formula as the Market Health dashboard) sets the default bar — Green ≥60: score 70+, full size · Amber 40–59: score 75+, half size · Red &lt;40: A+ only (85+), quarter size or cash. Override with the "Show" selector. Tiers: <span class="tier t-ap">A+</span> 85–100 · <span class="tier t-a">A</span> 70–84 · <span class="tier t-b">B</span> 55–69. <span class="badge b-hold">HOLD</span> durable Stage-2 · <span class="badge b-spurt">SPURT</span> price/vol spurt · <span class="badge b-er">ER 9d</span> earnings soon · <span class="badge b-erhot">ER 3d</span> earnings ≤5d (gap risk). <b>Screen:</b> Stage-2 stack (price&gt;21&gt;50&gt;200-DMA), RS ≥ threshold, 7d &amp; 30d positive, within X% of 52-wk high, price ≥ ₹50, mcap ≥ ₹1,000 cr, turnover ≥ floor, GSM excluded. Ext% = distance above 21-DMA. Turnover = avg 20-day ₹ turnover in crore/day (price × avg volume).
     <div class="disc">Information framework, not financial advice. Verify against the source sheet before acting.</div>
   </div>
 </div>
@@ -107,14 +118,20 @@ let SORT_KEY = "score", SORT_DIR = -1;
 let RS_MIN = 75, PRICE_MIN = 50, MCAP_MIN = 1000, TURN_MIN = 0;
 let STACK_ONLY = true, MOM_POS = true, PROX_MIN = -25;     // PROX_MIN in % (-25 = within 25% of high; -9999 = any)
 // view filters (change only what's displayed)
-let TIER_ONLY = true, HIDE_ER = true, NEAR_ONLY = false, HOLD_ONLY = false, SECTOR = "__all";
+let SHOW_MODE = "auto";      // auto (regime) | 70 | 75 | 85 | all
+let BUY_ONLY = false;        // "Buyable now" = Ext <= 10% (off by default; Entry label still warns)
+let HIDE_ER = true, NEAR_ONLY = false, HOLD_ONLY = false, SECTOR = "__all";
+const REGIME_BAR = { GREEN:70, AMBER:75, RED:85 };
+const REGIME_SIZE = { GREEN:"full size", AMBER:"half size", RED:"quarter size, or stay in cash" };
+const REGIME_WORD = { GREEN:"press — healthy market", AMBER:"selective — mixed market", RED:"defensive — weak market, best of a weak bunch" };
 let VIS = 50;                                              // pagination: rows currently shown
 const EXT_MAX = 10;          // stretched threshold vs 21-DMA
 const ER_BADGE_DAYS = 14;    // show ER badge if earnings within this many days
 const ER_HIDE_DAYS = 7;      // "hide earnings soon" cutoff
 
 function fail(msg){ app.innerHTML = '<div class="status">⚠️ '+msg+'</div>'; }
-function num(s){ if(s==null) return null; let t=String(s).replace(/\\/g,"").replace(/[,%₹\s]/g,"").replace(/[^0-9.\-]/g,""); if(t===""||t==="-"||t===".") return null; const n=parseFloat(t); return isNaN(n)?null:n; }
+function num(s){ if(s==null) return null; if(/^\s*#/.test(String(s))) return null;   // #N/A, #DIV/0!, #REF! = no value
+  let t=String(s).replace(/\\/g,"").replace(/[,%₹\s]/g,"").replace(/[^0-9.\-]/g,""); if(t===""||t==="-"||t===".") return null; const n=parseFloat(t); return isNaN(n)?null:n; }
 function truthy(s){ return /^(y|yes|true)$/i.test(txt(s)) || /(spurt|>2)/i.test(txt(s)); }
 function txt(s){ return s==null?"":String(s).replace(/\\/g,"").trim(); }
 function parseDMY(s){ const m=/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(txt(s)); if(!m) return null; const d=new Date(+m[3], +m[2]-1, +m[1]); return isNaN(d)?null:d; }
@@ -155,14 +172,15 @@ async function main(){
     avgRs:find("avg rs volume"),
     volT:find("^volume$","total volume"),
     avg20:find("20 days average volume"),
-    earn:find("next earnings date","upcoming earnings","earnings date"),
+    fromLow:find("away from 52 week low"),
+    earn:find("next earnings date","next earning date","upcoming earnings","earnings date","earning date"),
     updated:find("masteres last updated","masters last updated","last updated on"), dt:find("date & time","date and time")
   };
   IDX.volT = header.findIndex(h=>/^volume$/i.test(h.trim()));
 
   const today = new Date(); today.setHours(0,0,0,0);
   const data=[]; let idxRow=null, adv=0, dec=0, above50=0, maCount=0, totVol=0, totAvg=0, spurts=0;
-  const pr={m7:[],m30:[],m60:[],fh:[]};
+  const pr={m7:[],m30:[],m60:[],fh:[],fl:[]};
   for(let i=hRow+1;i<grid.length;i++){
     const c=grid[i]; if(!c || c.length<10) continue;
     const inst = txt(c[IDX.inst]) || txt(c[IDX.tkr]);
@@ -182,7 +200,8 @@ async function main(){
       ticker: inst.replace(/^NSE:/,""),
       industry: txt(c[IDX.ind]) || "—",
       price, d21:num(c[IDX.dma21]), d50, d200:num(c[IDX.dma200]), mcap:num(c[IDX.mcap]),
-      fromHigh:num(c[IDX.fromHigh]), rsp:num(c[IDX.rsp]),
+      fromHigh:num(c[IDX.fromHigh]), fromLow: IDX.fromLow>=0 ? num(c[IDX.fromLow]) : null, rsp:num(c[IDX.rsp]),
+      adFlag: ad.toUpperCase(),
       m7:num(c[IDX.m7]), m30:num(c[IDX.m30]), m60:num(c[IDX.m60]),
       volPct:num(c[IDX.volPct]), avgRs:num(c[IDX.avgRs]),
       spurt: truthy(c[IDX.pSpurt]) || vsp,
@@ -193,11 +212,13 @@ async function main(){
     if(rec.m30!=null)pr.m30.push(Math.abs(rec.m30));
     if(rec.m60!=null)pr.m60.push(Math.abs(rec.m60));
     if(rec.fromHigh!=null)pr.fh.push(Math.abs(rec.fromHigh));
+    if(rec.fromLow!=null)pr.fl.push(Math.abs(rec.fromLow));
     data.push(rec);
   }
   const p90=a=>{const s=a.filter(v=>v!=null).sort((x,y)=>x-y);return s.length?s[Math.floor(0.9*(s.length-1))]:0;};
-  const sM7=p90(pr.m7)<=3?100:1, sM30=p90(pr.m30)<=3?100:1, sM60=p90(pr.m60)<=3?100:1, sFH=p90(pr.fh)<=3?100:1;
-  data.forEach(r=>{ if(r.m7!=null)r.m7*=sM7; if(r.m30!=null)r.m30*=sM30; if(r.m60!=null)r.m60*=sM60; if(r.fromHigh!=null)r.fromHigh*=sFH; });
+  const sM7=p90(pr.m7)<=3?100:1, sM30=p90(pr.m30)<=3?100:1, sM60=p90(pr.m60)<=3?100:1, sFH=p90(pr.fh)<=3?100:1, sFL=p90(pr.fl)<=3?100:1;
+  data.forEach(r=>{ if(r.m7!=null)r.m7*=sM7; if(r.m30!=null)r.m30*=sM30; if(r.m60!=null)r.m60*=sM60; if(r.fromHigh!=null)r.fromHigh*=sFH; if(r.fromLow!=null)r.fromLow*=sFL; });
+  const MH = computeMHS(data);
 
   ROWS_ALL = data;
   const asOf = idxRow ? (txt(idxRow[IDX.updated]) || (txt(idxRow[IDX.dt]).split(" ")[0]) || null) : null;
@@ -208,10 +229,39 @@ async function main(){
     idxLvl: idxRow?num(idxRow[IDX.price]):null,
     idxChg: idxRow?num(idxRow[IDX.chg]):null,
     idxHigh: idxRow?num(idxRow[IDX.fromHigh]):null,
-    asOf, loading, validRsp, totalRows: data.length
+    asOf, loading, validRsp, totalRows: data.length,
+    mhs: MH ? MH.mhs : null, regime: MH ? MH.regime : null
   };
   render();
 }
+
+// Market Health Score — same formula as market_health_dashboard.html / momentum_market_brain.py
+// participation 25% + Stage-2 stack 20% + breadth today 20% + momentum 20% + leadership 15%
+function computeMHS(rows){
+  const v = rows.filter(r=>r.price!=null);
+  if(v.length < 300) return null;                       // sheet mid-refresh: don't guess a regime
+  let A=0, D=0; v.forEach(r=>{ if(r.adFlag==="A")A++; else if(r.adFlag==="D")D++; });
+  const advPct = (A+D) ? 100*A/(A+D) : 0;
+  const above = k => { let n=0,t=0; v.forEach(r=>{ const m=r[k]; if(m!=null && m>0){ t++; if(r.price>m) n++; } }); return t?100*n/t:0; };
+  const part = (above("d50") + above("d200"))/2;
+  let sk=0, skT=0; v.forEach(r=>{ if(r.d21!=null&&r.d50!=null&&r.d200!=null&&r.d200>0){ skT++; if(r.price>r.d50 && r.d50>r.d200 && r.price>r.d21) sk++; } });
+  const stack = skT ? 100*sk/skT : 0;
+  const g30=v.filter(r=>r.m30!=null), g7=v.filter(r=>r.m7!=null);
+  const pos30 = g30.length ? 100*g30.filter(r=>r.m30>0).length/g30.length : 0;
+  const pos7  = g7.length  ? 100*g7.filter(r=>r.m7>0).length/g7.length : 0;
+  const mom = pos30*0.6 + pos7*0.4;
+  const NH = v.filter(r=>r.fromHigh!=null && r.fromHigh>=-5).length;
+  const NL = v.filter(r=>r.fromLow!=null && r.fromLow<=5).length;
+  const lead = (NH+NL) ? 100*NH/(NH+NL) : 50;
+  const mhs = Math.round((0.25*part + 0.20*stack + 0.20*advPct + 0.20*mom + 0.15*lead)*10)/10;
+  return { mhs, regime: mhs>=60?"GREEN":mhs>=40?"AMBER":"RED" };
+}
+function currentBar(){
+  if(SHOW_MODE==="all") return 0;
+  if(SHOW_MODE==="auto") return META.regime ? REGIME_BAR[META.regime] : 70;
+  return +SHOW_MODE;
+}
+function entryOf(ext){ return ext==null ? null : ext<=6 ? "buy" : ext<=EXT_MAX ? "ok" : "wait"; }
 
 function pctRank(vals){ const s=vals.filter(v=>v!=null).sort((a,b)=>a-b); return v=>{ if(v==null||!s.length)return 0; let i=s.findIndex(x=>x>=v); if(i<0)i=s.length-1; return Math.round(100*i/Math.max(1,s.length-1)); }; }
 
@@ -232,11 +282,14 @@ function scoreView(){
     const rs=r.rsp==null?0:r.rsp;
     const trend=(r.d200!=null && r.d50>r.d200)?100:60;
     let vol=rVol(r.volPct); if(r.spurt) vol=Math.min(100,vol+20);
-    r.score=Math.round(0.25*rM30(r.m30) + 0.20*rM7(r.m7) + 0.20*rs + 0.15*vol + 0.10*rProx(r.fromHigh) + 0.10*trend);
+    // v6: with the Stage-2 gate ON every qualifier already has 50>200, so "trend" can't separate names -> its 10% goes to RS.
+    const rsPart = STACK_ONLY ? 0.30*rs : 0.20*rs + 0.10*trend;
+    r.score=Math.round(0.25*rM30(r.m30) + 0.20*rM7(r.m7) + rsPart + 0.15*vol + 0.10*rProx(r.fromHigh));
     r.tier=r.score>=85?"A+":r.score>=70?"A":r.score>=55?"B":"C";
     r.volX=r.volPct==null?null:(r.volPct>10?r.volPct/100:r.volPct);
     r.ext=(r.d21!=null&&r.d21>0)?Math.round((r.price-r.d21)/r.d21*1000)/10:null;
     r.stretched=r.ext!=null && r.ext>EXT_MAX;
+    r.entry=entryOf(r.ext);
     r.hold = (r.d200!=null && r.d50>r.d200) && (r.m60!=null && r.m60>=10) && (r.fromHigh!=null && r.fromHigh>=-15) && (r.m30!=null && r.m30>0);
     r.erSoon = r.erDays!=null && r.erDays>=0 && r.erDays<=ER_BADGE_DAYS;
   });
@@ -259,7 +312,9 @@ function setTurn(v){ TURN_MIN=Math.max(0,+v||0); render(); }
 function setStack(v){ STACK_ONLY=v; render(); }
 function setMom(v){ MOM_POS=v; render(); }
 function setProx(v){ PROX_MIN=+v; render(); }
-function setTier(v){ TIER_ONLY=v; VIS=50; renderTable(); }
+function setShow(v){ SHOW_MODE=v; VIS=50; render(); }
+function setBuy(v){ BUY_ONLY=v; VIS=50; renderTable(); }
+window.setShow=setShow; window.setBuy=setBuy;
 function setHideER(v){ HIDE_ER=v; VIS=50; renderTable(); }
 function setNear(v){ NEAR_ONLY=v; VIS=50; renderTable(); }
 function setHold(v){ HOLD_ONLY=v; VIS=50; renderTable(); }
@@ -267,13 +322,14 @@ function setSector(v){ SECTOR=v; VIS=50; renderTable(); }
 function showMore(){ VIS+=50; renderTable(); }
 function showAll(){ VIS=1e9; renderTable(); }
 window.sortBy=sortBy; window.setRs=setRs; window.setPrice=setPrice; window.setMcap=setMcap; window.setTurn=setTurn;
-window.setStack=setStack; window.setMom=setMom; window.setProx=setProx; window.setTier=setTier; window.setHideER=setHideER;
+window.setStack=setStack; window.setMom=setMom; window.setProx=setProx; window.setHideER=setHideER;
 window.setNear=setNear; window.setHold=setHold; window.setSector=setSector; window.showMore=showMore; window.showAll=showAll;
 
 function getBase(){
   let b=ROWS;
   if(SECTOR!=="__all") b=b.filter(r=>r.industry===SECTOR);
-  if(TIER_ONLY) b=b.filter(r=>r.score>=70);
+  const bar=currentBar(); if(bar>0) b=b.filter(r=>r.score>=bar);
+  if(BUY_ONLY) b=b.filter(r=>r.ext!=null && r.ext<=EXT_MAX);
   if(NEAR_ONLY) b=b.filter(r=>r.fromHigh!=null&&r.fromHigh>=-5);
   if(HOLD_ONLY) b=b.filter(r=>r.hold);
   if(HIDE_ER) b=b.filter(r=> !(r.erDays!=null && r.erDays>=0 && r.erDays<=ER_HIDE_DAYS));
@@ -308,12 +364,21 @@ function render(){
   const pctAdv = (META.adv+META.dec) ? Math.round(100*META.adv/(META.adv+META.dec)) : null;
   const pctAbove50 = META.maCount ? Math.round(100*META.above50/META.maCount) : null;
   const participation = META.totAvg>0 ? (META.totVol/META.totAvg) : null;
-  let regime;
-  if((META.idxHigh!=null && META.idxHigh<-10) || (pctAdv!=null && pctAdv<40)) regime=["red","Red — defensive"];
-  else if(leaders>=25 && (pctAdv==null||pctAdv>=48)) regime=["green","Green — press"];
-  else regime=["amber","Amber — selective"];
+  const RG = META.regime;                                   // GREEN / AMBER / RED (null if sheet mid-refresh)
+  const rgCls = RG ? RG.toLowerCase() : "amber";
+  const rgTxt = RG ? (RG.charAt(0)+RG.slice(1).toLowerCase()) + " · " + META.mhs : "–";
+  const bar = currentBar();
+  const erHidden = r => HIDE_ER && r.erDays!=null && r.erDays>=0 && r.erDays<=ER_HIDE_DAYS;
+  const buyable = ROWS.filter(r=>r.ext!=null && r.ext<=EXT_MAX && r.score>=bar && !erHidden(r)).length;
+  const showLbl = SHOW_MODE==="all" ? "all qualifiers" : SHOW_MODE==="85" || bar===85 ? "A+ only (score 85+)" : "score " + bar + "+";
+  const regimeBar = RG ? `
+    <div class="regime-bar ${rgCls}">
+      <span class="big">${RG==="GREEN"?"🟢":RG==="AMBER"?"🟠":"🔴"} MARKET: ${RG} (${META.mhs})</span>
+      <span class="small">${REGIME_WORD[RG]} · suggested size: <b>${REGIME_SIZE[RG]}</b><br>
+      Showing <b>${showLbl}</b>${SHOW_MODE==="auto"?" (set by the regime)":" (your override)"} — change it with <b>Show</b> below.</span>
+    </div>` : "";
 
-  document.getElementById("asof").textContent = "as of " + (META.asOf || new Date().toLocaleDateString(undefined,{day:"2-digit",month:"short",year:"numeric"})) + " · " + ROWS_ALL.length + " stocks scanned · build v5.1 (standalone)";
+  document.getElementById("asof").textContent = "as of " + (META.asOf || new Date().toLocaleDateString(undefined,{day:"2-digit",month:"short",year:"numeric"})) + " · " + ROWS_ALL.length + " stocks scanned · build v6 (standalone)";
 
   const byInd={}; ROWS.forEach(r=>{ (byInd[r.industry]=byInd[r.industry]||[]).push(r.score); });
   const sectors=Object.entries(byInd).filter(([,v])=>v.length>=3)
@@ -330,11 +395,14 @@ function render(){
     ? `<div class="card" style="border-color:#f0d9a8;background:#fdf8ec;color:#8a6d1f;margin-bottom:14px;">⏳ <b>Your sheet is still recalculating</b> — many cells show "Loading…"/#N/A right now (only ${META.validRsp} of ${META.totalRows} stocks have RS values). Give the formulas a minute to settle, then hit <b>Reload</b>. Numbers below are partial until then.</div>`
     : "";
 
-  app.innerHTML = banner + `
+  const showOpts = [["auto","Auto (by regime)"],["70","A & A+ (70+)"],["75","Score 75+"],["85","A+ only (85+)"],["all","All qualifiers"]]
+    .map(([v,l])=>`<option value="${v}" ${SHOW_MODE===v?"selected":""}>${l}</option>`).join("");
+
+  app.innerHTML = banner + regimeBar + `
     <div class="rowlbl">Market pulse — how's the day</div>
     <div class="strip">
       <div class="card stat"><div class="k">NIFTY 500</div><div class="v">${META.idxLvl==null?"–":fmtInt(META.idxLvl)} ${chgTxt}</div></div>
-      <div class="card stat"><div class="k">Regime</div><div class="v"><span class="pill ${regime[0]}">${regime[1]}</span></div></div>
+      <div class="card stat"><div class="k">Market health</div><div class="v"><span class="pill ${rgCls}">${rgTxt}</span></div></div>
       <div class="card stat"><div class="k">Advance / Decline</div><div class="v">${pctAdv==null?"–":pctAdv+"%"} <small>${META.adv}/${META.dec}</small></div></div>
       <div class="card stat"><div class="k">% above 50-DMA</div><div class="v">${pctAbove50==null?"–":pctAbove50+"%"}</div></div>
       <div class="card stat"><div class="k">Participation</div><div class="v">${participation==null?"–":participation.toFixed(2)+"×"} <small>${META.spurts} spurts</small></div></div>
@@ -343,6 +411,7 @@ function render(){
     <div class="strip">
       <div class="card stat"><div class="k">Qualifying names</div><div class="v">${ROWS.length}</div></div>
       <div class="card stat"><div class="k">A / A+ leaders</div><div class="v">${as.length}</div></div>
+      <div class="card stat"><div class="k">Buyable now <small>(${showLbl}, Ext ≤${EXT_MAX}%)</small></div><div class="v">${buyable}</div></div>
       <div class="card stat"><div class="k">Hold candidates</div><div class="v">${holds}</div></div>
       <div class="card stat"><div class="k">Earnings ≤${ER_HIDE_DAYS}d</div><div class="v">${erSoonCount}</div></div>
     </div>
@@ -362,7 +431,8 @@ function render(){
         <div class="ctrl">
           <span class="seg">View</span>
           <label>Sector <select onchange="setSector(this.value)">${sectorOpts}</select></label>
-          <label><input type="checkbox" ${TIER_ONLY?"checked":""} onchange="setTier(this.checked)"> A/A+ only</label>
+          <label>Show <select onchange="setShow(this.value)">${showOpts}</select></label>
+          <label><input type="checkbox" ${BUY_ONLY?"checked":""} onchange="setBuy(this.checked)"> Buyable now (Ext ≤${EXT_MAX}%)</label>
           <label><input type="checkbox" ${NEAR_ONLY?"checked":""} onchange="setNear(this.checked)"> near high (≤5%)</label>
           <label><input type="checkbox" ${HOLD_ONLY?"checked":""} onchange="setHold(this.checked)"> hold only</label>
           <label><input type="checkbox" ${HIDE_ER?"checked":""} onchange="setHideER(this.checked)"> hide ER ≤${ER_HIDE_DAYS}d</label>
@@ -389,14 +459,14 @@ function renderTable(){
   if(!base.length){
     el.innerHTML = '<div class="muted" style="padding:26px;text-align:center;">'
       + (META.loading ? 'No names yet — your sheet is still recalculating. Hit Reload in a minute.'
-                      : 'No names cleared the screen. Loosen a gate above (RS, Within-high, Stage-2, 7d&amp;30d), turn off A/A+ only, clear the sector filter — or the market may simply be weak today.')
+                      : 'No names cleared today\'s bar. That can be the right answer in a weak market — cash is a position. To look wider: switch <b>Show</b> to a lower bar, turn off <b>Buyable now</b>, loosen a screen gate, or clear the sector filter.')
       + '</div>';
     return;
   }
   const th=(k,l)=>`<th onclick="sortBy('${k}')">${l}${SORT_KEY===k?(SORT_DIR<0?" ↓":" ↑"):""}</th>`;
   el.innerHTML=`<table><thead><tr>
     <th class="rk">#</th>${th("ticker","Stock")}${th("tier","Tier")}${th("score","Score")}${th("rsp","RS %ile")}
-    ${th("m7","7d")}${th("m30","30d")}${th("fromHigh","vs High")}${th("ext","Ext%")}${th("volX","Vol×")}${th("mcap","Mcap")}${th("avgRs","Turnover")}<th class="secth" onclick="sortBy('industry')">Sector${SORT_KEY==="industry"?(SORT_DIR<0?" ↓":" ↑"):""}</th>
+    ${th("m7","7d")}${th("m30","30d")}${th("fromHigh","vs High")}${th("ext","Ext%")}${th("ext","Entry")}${th("volX","Vol×")}${th("mcap","Mcap")}${th("avgRs","Turnover")}<th class="secth" onclick="sortBy('industry')">Sector${SORT_KEY==="industry"?(SORT_DIR<0?" ↓":" ↑"):""}</th>
   </tr></thead><tbody>
   ${shown.map((r)=>`<tr>
     <td class="rk">${r.rank}</td>
@@ -408,6 +478,7 @@ function renderTable(){
     <td class="${cls(r.m30)}">${fmt(r.m30,1,"%")}</td>
     <td class="${cls(r.fromHigh)}">${fmt(r.fromHigh,1,"%")}</td>
     <td class="${r.stretched?'neg':''}">${fmt(r.ext,1,"%")}</td>
+    <td>${r.entry==="buy"?'<span class="entry e-buy">Buy zone</span>':r.entry==="ok"?'<span class="entry e-ok">OK</span>':r.entry==="wait"?'<span class="entry e-wait">Wait</span>':'–'}</td>
     <td>${fmt(r.volX,2,"×")}</td>
     <td>${fmtMcap(r.mcap)}</td>
     <td>${fmtCr(r.avgRs)}</td>
@@ -415,7 +486,7 @@ function renderTable(){
   </tr>`).join("")}
   </tbody></table>
   <div class="pager">
-    <span class="muted">Showing ${shown.length} of ${base.length}${SECTOR!=="__all"?" in "+SECTOR:""}${TIER_ONLY?" · A/A+ only":""}${HIDE_ER?" · earnings ≤"+ER_HIDE_DAYS+"d hidden":""}</span>
+    <span class="muted">Showing ${shown.length} of ${base.length}${SECTOR!=="__all"?" in "+SECTOR:""}${currentBar()>0?" · score "+currentBar()+"+":""}${BUY_ONLY?" · buyable only":""}${HIDE_ER?" · earnings ≤"+ER_HIDE_DAYS+"d hidden":""}</span>
     ${base.length>shown.length?`<button class="btn ghost" onclick="showMore()">Show next 50 ▾</button><button class="btn ghost" onclick="showAll()">Show all</button>`:""}
   </div>`;
 }
